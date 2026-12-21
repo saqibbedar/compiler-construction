@@ -2,6 +2,7 @@ from pathlib import Path
 
 from lexer import Lexer
 from parser import Parser, dump_ast
+from semantic import SemanticAnalyzer
 
 # access main.cmm file
 cmm_file = (Path(__file__).parent.parent / "examples" / "main.cmm").resolve()
@@ -56,3 +57,12 @@ else:
     print(f"--- [Pass 2] Parser: Successfully parsed {len(ast.statements)} top-level statements with 0 errors! ---")
     print("\n--- Abstract Syntax Tree (AST) ---")
     print(dump_ast(ast))
+
+    # Pass 3: Semantic Analysis (only on a tree without syntax errors)
+    semantic_errors = SemanticAnalyzer().analyze(ast)
+    if semantic_errors:
+        print(f"\n--- Semantic Errors ({len(semantic_errors)}) ---")
+        for error in semantic_errors:
+            print(error)
+    else:
+        print("\n--- [Pass 3] Semantic Analyzer: 0 errors! ---")
