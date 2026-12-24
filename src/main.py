@@ -5,7 +5,7 @@ from parser import Parser, dump_ast
 from semantic import SemanticAnalyzer
 
 # access main.cmm file
-cmm_file = (Path(__file__).parent.parent / "examples" / "test2.cmm").resolve()
+cmm_file = (Path(__file__).parent.parent / "examples" / "main.cmm").resolve()
 
 print(f"\n--- Running File {cmm_file} ---\n")
 
