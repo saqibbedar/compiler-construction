@@ -1,0 +1,22 @@
+# A first program: run it with  bin\cmm run examples/hello.cmm
+
+fn factorial(n: int) -> int:
+    if n <= 1:
+        return 1
+    return n * factorial(n - 1)
+
+fn greet(name: str) -> str:
+    return `Hello, {name}!`
+
+print(greet("C--"))
+
+for i in 1..6:
+    print(`{i}! = {factorial(i)}`)
+
+count = 3
+while count > 0:
+    print("counting down:", count)
+    count -= 1
+
+average: float = (90 + 85) / 2
+print("average:", average, "passed:", average >= 50)

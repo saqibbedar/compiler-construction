@@ -172,7 +172,10 @@ This document specifies the formal **Backus-Naur Form (BNF)** grammar for the **
 <case_list> ::= <case_clause> <case_list>
               | <empty>
 
-<case_clause> ::= CASE <pattern> <case_guard_opt> <case_body>
+<case_clause> ::= CASE <pattern> <pattern_alternatives> <case_guard_opt> <case_body>
+
+<pattern_alternatives> ::= COMMA <pattern> <pattern_alternatives>
+                         | <empty>
 
 <case_guard_opt> ::= IF <expression>
                    | <empty>
@@ -260,7 +263,7 @@ This document specifies the formal **Backus-Naur Form (BNF)** grammar for the **
 
 <comparison_expr> ::= <range_expr> <comparison_tail>
 
-<comparison_tail> ::= <comparison_op> <range_expr> <comparison_tail>
+<comparison_tail> ::= <comparison_op> <range_expr>
                     | <empty>
 
 <comparison_op> ::= EQ

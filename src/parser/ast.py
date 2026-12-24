@@ -37,7 +37,7 @@ class TypeNode(ASTNode):
 @dataclass(slots=True)
 class Expression(ASTNode):
     """Base class for expression nodes."""
-    pass
+    type: object = None  # filled in by the semantic analyzer (semantic.types.Type)
 
 
 @dataclass(slots=True)
@@ -50,14 +50,14 @@ class LiteralExpr(Expression):
 class IdentifierExpr(Expression):
     name: str = ""
 
-
+# two operands around an operator: a + b, a == b
 @dataclass(slots=True)
 class BinaryExpr(Expression):
     left: Expression = field(default_factory=Expression)
     op: Token = field(default_factory=lambda: Token(TokenType.ERROR, "", 0, 0))
     right: Expression = field(default_factory=Expression)
 
-
+# one operator as prefix: -x, +5, not, 
 @dataclass(slots=True)
 class UnaryExpr(Expression):
     op: Token = field(default_factory=lambda: Token(TokenType.ERROR, "", 0, 0))
@@ -189,9 +189,15 @@ class WhileStmt(Statement):
 
 @dataclass(slots=True)
 class ForStmt(Statement):
-    target: str = ""
+    target: str | tuple[str, ...] = ""  # a tuple of names for: for (a, b) in ...
     iterable: Expression = field(default_factory=Expression)
     body: list[Statement] = field(default_factory=list)
+
+
+@dataclass(slots=True)
+class AlternativesPattern(Expression):
+    """Several patterns sharing one match arm: case 1, 2 => ..."""
+    options: list[Expression] = field(default_factory=list)
 
 
 @dataclass(slots=True)

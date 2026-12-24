@@ -1,0 +1,87 @@
+# names that mean something in C++
+double = 1
+class_ = 2
+main = 3
+int64_t = 4
+print(double + class_ + main + int64_t)
+
+fn std(new: int) -> int:
+    return new
+
+print(std(5))
+
+# a function sees globals, and has its own variables
+x = 10
+fn shadow() -> str:
+    x = "local"
+    return x
+fn read() -> int:
+    return x
+print(shadow(), read(), x)
+
+# blocks share the scope around them
+if x > 5:
+    size = "big"
+elif x > 0:
+    size = "small"
+else:
+    size = "none"
+print(size)
+
+# loops: the counter is not disturbed by the body
+for i in 0..4:
+    if i == 1:
+        continue
+    print(i)
+    i = 100
+for i in range(10, 0, -4):
+    print(i)
+for i in 5..5:
+    print("never")
+n = 0
+while true:
+    n += 1
+    if n == 3:
+        break
+print("n is", n)
+for c in "aé😀":
+    print(c)
+f: float = 0
+for f in 0..2:
+    print(f)
+
+# both sides run left to right, and only when needed
+fn say(name: str, value: int) -> int:
+    print("say", name)
+    return value
+fn yes(name: str) -> bool:
+    print("ask", name)
+    return true
+fn three(a: int, b: int, c: int) -> int:
+    return a * 100 + b * 10 + c
+print(say("a", 1) - say("b", 2) * say("c", 3))
+print(three(say("x", 1), say("y", 2), say("z", 3)))
+print(say("p", 1) < say("q", 2), yes("1") or yes("2"), yes("3") and not yes("4"))
+print(say("then", 1) if x > 5 else say("else", 2))
+
+# text
+s = "tab\there, quote \" slash \\ end"
+print(s)
+print('it\'s', "a\qb", `tick \` brace \{x\} {x}{x + 1}`, "")
+print("ab" * 2 + "-" * 3, 2 * "xy", "z" * -1, len("سلام"), "a" < "b", "a" == "a")
+print("trailing", "backslash \\") # \
+print()
+print(`nested {`inner {1 + 1}`}`)
+
+# numbers and conversions
+print(1.0, 0.1 + 0.2, 2.0 ** 60, 1 / 3, 0.00001, 0.0001, 123456789012345680.0, 1 + 2.5, -0.0)
+print(int("  -42 "), int(3.99), int(-3.99), int(true), float("2.5"), float(3), str(1.5) + str(false))
+print(bool(0), bool("false"), bool(""), bool(0.1), true + true, 1 == 1.0, true == 1)
+big: int = 9223372036854775807
+print(big, -big - 1)
+fn fib(n: int) -> int:
+    return n if n < 2 else fib(n - 1) + fib(n - 2)
+print(fib(25))
+fn quiet():
+    return
+quiet()

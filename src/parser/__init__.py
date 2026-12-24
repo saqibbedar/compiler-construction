@@ -2,6 +2,7 @@
 
 from .ast import (
     ASTNode,
+    AlternativesPattern,
     ArrowFunctionExpr,
     AssignmentStmt,
     AugmentedAssignStmt,
@@ -46,6 +47,7 @@ from .parser import Parser
 
 __all__ = [
     "ASTNode",
+    "AlternativesPattern",
     "ArrowFunctionExpr",
     "AssignmentStmt",
     "AugmentedAssignStmt",

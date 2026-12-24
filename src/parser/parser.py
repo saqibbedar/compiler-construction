@@ -5,6 +5,7 @@ try:
 except ImportError:
     from src.lexer.tokens import Token, TokenType
 from .ast import (
+    AlternativesPattern,
     ArrowFunctionExpr,
     AssignmentStmt,
     AugmentedAssignStmt,
@@ -108,11 +109,13 @@ class Parser:
         if self.match(TokenType.RETURN):
             return self.return_statement()
         if self.match(TokenType.BREAK):
+            tok = self.previous()
             self.consume_statement_end()
-            return BreakStmt()
+            return BreakStmt(line=tok.line, column=tok.column)
         if self.match(TokenType.CONTINUE):
+            tok = self.previous()
             self.consume_statement_end()
-            return ContinueStmt()
+            return ContinueStmt(line=tok.line, column=tok.column)
 
         return self.expression_or_assignment_statement()
 
@@ -310,17 +313,34 @@ class Parser:
     def for_statement(self) -> ForStmt:
         """Parse a for loop: for var in iterable: Block"""
         start_tok = self.previous()
-        target_tok = self.consume(TokenType.IDENTIFIER, "Expected variable name in for loop")
+        target = self.for_target()
         self.consume(TokenType.IN, "Expected 'in' in for loop")
         iterable = self.expression()
         body = self.block()
         return ForStmt(
             line=start_tok.line,
             column=start_tok.column,
-            target=target_tok.lexeme,
+            target=target,
             iterable=iterable,
             body=body,
         )
+
+    def for_target(self) -> str | tuple[str, ...]:
+        """Parse the loop variable(s): name, (a, b) or [a, b]"""
+        if self.match(TokenType.LPAREN):
+            closing, symbol = TokenType.RPAREN, ")"
+        elif self.match(TokenType.LBRACKET):
+            closing, symbol = TokenType.RBRACKET, "]"
+        else:
+            return self.consume(TokenType.IDENTIFIER, "Expected variable name in for loop").lexeme
+
+        names = [self.consume(TokenType.IDENTIFIER, "Expected variable name in for loop").lexeme]
+        while self.match(TokenType.COMMA):
+            if self.check(closing):
+                break  # Trailing comma
+            names.append(self.consume(TokenType.IDENTIFIER, "Expected variable name in for loop").lexeme)
+        self.consume(closing, f"Expected '{symbol}' after loop variables")
+        return tuple(names)
 
     def match_statement(self) -> MatchStmt:
         """Parse pattern matching: match expr: NEWLINE INDENT cases DEDENT"""
@@ -341,9 +361,14 @@ class Parser:
         return MatchStmt(line=start_tok.line, column=start_tok.column, subject=subject, cases=cases)
 
     def case_clause(self) -> CaseClause:
-        """Parse a single match arm: case pattern [if guard] (Block | => stmt)"""
+        """Parse a single match arm: case pattern {, pattern} [if guard] (Block | => stmt)"""
         case_tok = self.consume(TokenType.CASE, "Expected 'case'")
         pattern = self.logical_or_expr()
+        if self.check(TokenType.COMMA):
+            options = [pattern]
+            while self.match(TokenType.COMMA):
+                options.append(self.logical_or_expr())
+            pattern = AlternativesPattern(line=pattern.line, column=pattern.column, options=options)
         guard = None
         if self.match(TokenType.IF):
             guard = self.expression()
@@ -579,8 +604,9 @@ class Parser:
         return self.comparison_expr()
 
     def comparison_expr(self) -> Expression:
-        """Level 6: Comparison: ==, !=, <, <=, >, >="""
+        """Level 6: Comparison: ==, !=, <, <=, >, >= (at most one: a < b < c is an error)"""
         expr = self.range_expr()
+        count = 0
         while self.match(
             TokenType.EQ,
             TokenType.NOT_EQ,
@@ -590,6 +616,9 @@ class Parser:
             TokenType.GT_EQ,
         ):
             op = self.previous()
+            count += 1
+            if count == 2:
+                self.errors.append(ParseError("Comparisons cannot be chained, join them with 'and'", op))
             right = self.range_expr()
             expr = BinaryExpr(line=expr.line, column=expr.column, left=expr, op=op, right=right)
         return expr
@@ -900,6 +929,9 @@ class Parser:
 
     def synchronize(self) -> None:
         """Panic-mode recovery: skip tokens until reaching a statement boundary."""
+        # a stray INDENT or DEDENT is itself a boundary: the statement after it can be parsed
+        if self.match(TokenType.INDENT, TokenType.DEDENT):
+            return
         self.advance()
         while not self.is_at_end():
             if self.previous().type == TokenType.NEWLINE:

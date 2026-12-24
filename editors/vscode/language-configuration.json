@@ -1,0 +1,16 @@
+{
+  "comments": { "lineComment": "#", "blockComment": ["/*", "*/"] },
+  "brackets": [["(", ")"], ["[", "]"], ["{", "}"]],
+  "autoClosingPairs": [
+    ["(", ")"], ["[", "]"], ["{", "}"],
+    { "open": "\"", "close": "\"", "notIn": ["string", "comment"] },
+    { "open": "'", "close": "'", "notIn": ["string", "comment"] },
+    { "open": "`", "close": "`", "notIn": ["string", "comment"] }
+  ],
+  "surroundingPairs": [["(", ")"], ["[", "]"], ["{", "}"], ["\"", "\""], ["'", "'"], ["`", "`"]],
+  "folding": { "offSide": true },
+  "indentationRules": {
+    "increaseIndentPattern": "^\\s*(pub|fn|if|elif|else|while|for|match|case|class|spec|[+-]\\s*fn)\\b.*:\\s*(#.*)?$",
+    "decreaseIndentPattern": "^\\s*(elif\\b.*|else\\s*):?\\s*(#.*)?$"
+  }
+}

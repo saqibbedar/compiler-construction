@@ -1,0 +1,9 @@
+x = 10
+x = "some"
+
+fn add(a: int, b: int) -> int:
+    x = 5
+    return a + b
+
+total = add(5, "7")                    # error 2: add needs 2 arguments
+print(count)                      # error 3: count was never defined

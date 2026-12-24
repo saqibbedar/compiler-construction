@@ -1,5 +1,5 @@
 # Ruff configuration file
-target-version = "py314"
+target-version = "py313"
 
 # Set line length limit to 120 (more modern & forgiving than 88)
 line-length = 120
