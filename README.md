@@ -62,6 +62,21 @@ uv sync
 # run language files (language code is written inside examples dir and file is automatically read by main.py so run main.py and everything will execute dynamically)
 uv run python src/main.py       # OR if you have just installed on your system run: just run main
 
+# run a C-- program: it becomes C++, is compiled, and the result is cached in __cmmcache__ next to the file
+# needs a C++ compiler: Visual Studio with 'Desktop development with C++' on Windows, g++ or clang++ elsewhere
+bin\cmm run examples/hello.cmm
+bin\cmm emit examples/hello.cmm            # show the generated C++
+bin\cmm build examples/hello.cmm           # build without running
+
+# check a C-- file for errors (Windows; on Linux/macOS use: sh bin/cmm check ...)
+bin\cmm check examples/main.cmm            # add --tokens, --ast or --symbols to see each pass
+
+# the type and scope rules are in src/semantic/docs/RULES.md
+# the VS Code extension (colors, live errors, Run button) is in editors/vscode
+
+# run the tests
+python -m unittest discover tests
+
 # before you push the code on main branch make sure to run ruff tests
 uv run python scripts/code_quality.py   # OR if you have just installed on your system run: just run cq
 ```

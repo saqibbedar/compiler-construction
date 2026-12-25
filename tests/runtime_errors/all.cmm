@@ -1,0 +1,81 @@
+zero = 0
+big = 9223372036854775807
+fn endless(n: int) -> int:
+    return endless(n + 1) + 1
+print("start")
+fn call_early() -> int:
+    return later(1)
+choice = int(input())
+if choice == 0:
+    print(1 // zero)
+if choice == 1:
+    print(1 % zero)
+if choice == 2:
+    print(1 / zero)
+if choice == 3:
+    print(1.5 // zero)
+if choice == 4:
+    print(0.0 ** (zero - 1))
+if choice == 5:
+    print(big + 1)
+if choice == 6:
+    print(0 - big - 2)
+if choice == 7:
+    print(big * 2)
+if choice == 8:
+    print(2 ** 63)
+if choice == 9:
+    print(-(0 - big - 1))
+if choice == 10:
+    print((0 - big - 1) // -1)
+if choice == 11:
+    print(2 ** (zero - 1))
+if choice == 12:
+    print((zero - 8) ** 0.5)
+if choice == 13:
+    print(int("abc"))
+if choice == 14:
+    print(int(""))
+if choice == 15:
+    print(int("99999999999999999999"))
+if choice == 16:
+    print(float("1.5x"))
+if choice == 17:
+    print(int(10.0 ** 30))
+if choice == 18:
+    print(endless(1))
+if choice == 19:
+    for i in range(0, 5, zero):
+        print(i)
+if choice == 20:
+    print(input("more? "))
+if choice == 21:
+    print([1, 2][zero + 2])
+if choice == 22:
+    print([1][zero - 2])
+if choice == 23:
+    items: list[int] = []
+    items[0] = 1
+if choice == 24:
+    print("abc"[zero + 3])
+if choice == 25:
+    print({"a": 1}["b"])
+if choice == 26:
+    counts: dict[str, int] = {}
+    counts["a"] += 1
+if choice == 27:
+    none_left: list[int] = []
+    print(none_left.pop())
+if choice == 28:
+    print([1].pop(5))
+if choice == 29:
+    print([1, 2][::zero])
+if choice == 30:
+    print([zero] * big)
+if choice == 31:
+    grow = {1: 1}
+    for key in grow:
+        grow[key + 1] = 1
+if choice == 32:
+    print(call_early())
+later = fn(n: int) => n

@@ -107,7 +107,7 @@ TargetList          = IDENTIFIER { "," IDENTIFIER } [ "," ] ;
 ```ebnf
 MatchStatement      = "match" Expression ":" NEWLINE INDENT { CaseClause } DEDENT ;
 
-CaseClause          = "case" Pattern [ "if" Expression ] ( Block | "=>" SimpleStatement ) ;
+CaseClause          = "case" Pattern { "," Pattern } [ "if" Expression ] ( Block | "=>" SimpleStatement ) ;
 
 Pattern             = Literal
                     | IDENTIFIER
@@ -159,7 +159,7 @@ LogicalNotExpr      = "not" LogicalNotExpr
                     | ComparisonExpr ;
 
 (* Level 5: Comparisons *)
-ComparisonExpr      = RangeExpr { ( "==" | "!=" | "<" | "<=" | ">" | ">=" ) RangeExpr } ;
+ComparisonExpr      = RangeExpr [ ( "==" | "!=" | "<" | "<=" | ">" | ">=" ) RangeExpr ] ;
 
 (* Level 6: Range Operator *)
 RangeExpr           = AdditiveExpr [ ".." AdditiveExpr ] ;

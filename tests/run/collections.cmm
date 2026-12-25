@@ -1,0 +1,145 @@
+# lists are shared, and change in place
+xs = [1, 2, 3]
+ys = xs
+ys.append(4)
+ys += [5]
+print(xs, len(xs), xs == ys, xs == [1, 2])
+xs = xs + [6]
+print(xs, ys)
+ys *= 2
+print(ys, ys[0], ys[-1])
+print(ys.pop(), ys.pop(0), ys)
+xs[0] = 10
+xs[1] += 5
+xs[-1] -= 1
+print(xs, [0] * 3, 2 * ["a"])
+xs += xs
+xs.append(xs[0])
+print(len(xs))
+flags = [true, false]
+flags[1] = true
+for flag in flags:
+    print(flag, not flag)
+print(flags, flags[0], flags.pop())
+
+fn fill(items: list[int], n: int):
+    for i in 0..n:
+        items.append(i)
+data: list[int] = []
+fill(data, 3)
+print(data, 0..4, range(6, 0, -2))
+
+# types adapt: int to float
+prices: list[float] = [1, 2.5]
+prices.append(3)
+prices[0] = 7
+print(prices, [1, 2.5][0])
+grid: list[list[int]] = [[], [1]]
+grid[0] += [9]
+grid[1][0] = 5
+grid[1][0] *= 3
+print(grid)
+pair: tuple[float, str] = (1, "a")
+nested: list[tuple[float, tuple[float, int]]] = [(1, (2, 3))]
+print(pair, nested, (1,), ())
+
+# dicts keep their order
+ages = {"ali": 20, "sara": 22}
+ages["omar"] = 19
+ages["ali"] += 1
+same = ages
+same["sara"] = 23
+print(ages, len(ages), ages["ali"])
+for name in ages:
+    print(name, ages[name])
+print(ages.keys(), ages.values(), ages == {"sara": 23, "omar": 19, "ali": 21})
+places: dict[tuple[int, int], list[str]] = {}
+places[(0, 1)] = ["x"]
+places[(0, 1)].append("y")
+half: dict[float, float] = {1: 2}
+half[3] = 4
+print(places, half, half[1])
+empty: dict[str, int] = {}
+print(empty, {1: true, 1: false})
+
+# tuples
+t = (1, "two", 3.0)
+print(t, t[0], t[-1], len(t), t + (true,), t == (1, "two", 3.0))
+for (number, word) in [(1, "one"), (2, "two")]:
+    print(number * 2, word + "!")
+
+# text
+s = "héllo"
+print(s[1], s[-1], s[1:3], s[::-1], s[:2] + s[2:])
+print(["it's", 'say "hi"', "both ' \"", "a\nb\\", "é"])
+
+# loops see items added on the way
+queue = [1]
+for item in queue:
+    if item < 4:
+        queue.append(item + 1)
+print(queue)
+
+# order of evaluation
+fn say(n: int) -> int:
+    print("say", n)
+    return n
+print([say(1), say(2)], (say(3), say(4)), {say(5): say(6)})
+stack = [1, 2, 3]
+print(stack, stack.pop(), stack)
+stack[say(0)] = say(9)
+stack[say(1)] += say(1)
+print(stack, stack[say(0)] - stack.pop())
+print([1, 2, 3, 4][say(1):say(3)])
+
+# match
+fn describe(n: int) -> str:
+    match n:
+        case 0 => return "zero"
+        case 1, 2, 3 => return "few"
+        case -1:
+            return "minus one"
+        case big if big > 100:
+            return `big {big}`
+        case _ => return "other"
+for n in [0, 2, -1, 500, 50]:
+    print(describe(n))
+fn where(p: tuple[int, tuple[str, float]]) -> str:
+    match p:
+        case (0, _) => return "start"
+        case (1, ("a", x)) => return `a {x}`
+        case (n, (name, 2)) => return `{name} {n} two`
+        case other => return str(other)
+print(where((0, ("z", 1))), where((1, ("a", 5))), where((7, ("b", 2))), where((7, ("b", 3))))
+while true:
+    match "go":
+        case "stop" => print("no")
+        case "go", "run":
+            print("leaving")
+            break
+    print("never")
+match 5:
+    case 1 => print("never")
+print("after")
+
+# functions as values
+fn double(n: int) -> int:
+    return n * 2
+twice = fn(n: int) => n + n
+ops = [double, twice, fn(n: int): int => n * n]
+for op in ops:
+    print(op(7))
+print(ops[2](say(3)), (fn() => "called")())
+show = fn(text: str) => print("shown:", text)
+show("hi")
+to_float = fn(n: int): float => n
+print(to_float(1))
+fn adder(n: int) -> int:
+    add = fn(m: int) => m + n
+    n = 100
+    return add(1)
+print(adder(5))
+rate = 2
+scale = fn(n: int) => n * rate
+rate = 3
+print(scale(10))

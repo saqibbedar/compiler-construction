@@ -1,0 +1,9 @@
+x: int = 10
+x = "hello"
+
+fn add(a: int, b: int) -> int:
+    return a + b
+
+total = add(5)
+print(count)
+break

@@ -1,0 +1,33 @@
+# Lists, dicts, tuples, match and arrow functions
+
+marks: dict[str, list[int]] = {
+    "Ali": [81, 92, 77],
+    "Sara": [95, 88, 91],
+}
+marks["Omar"] = [48, 55]
+marks["Omar"].append(39)
+
+fn average(numbers: list[int]) -> float:
+    total = 0
+    for number in numbers:
+        total += number
+    return total / len(numbers)
+
+fn grade(score: float) -> str:
+    match score:
+        case s if s >= 90 => return "A"
+        case s if s >= 60 => return "B"
+        case _ => return "F"
+
+results: list[tuple[str, float]] = []
+for name in marks:
+    results.append((name, average(marks[name])))
+
+for (name, score) in results:
+    print(`{name}: {score} -> {grade(score)}`)
+
+square = fn(n: int) => n * n
+squares: list[int] = []
+for n in 1..6:
+    squares.append(square(n))
+print("squares:", squares, "last two:", squares[-2:])

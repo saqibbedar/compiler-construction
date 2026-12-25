@@ -1,0 +1,53 @@
+{
+  "name": "cmm-language",
+  "displayName": "C--",
+  "description": "Colors, live errors and a Run button for the C-- language",
+  "version": "0.1.0",
+  "publisher": "cmm",
+  "private": true,
+  "engines": { "vscode": "^1.75.0" },
+  "categories": ["Programming Languages"],
+  "main": "./extension.js",
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": "limited",
+      "description": "Only colors work until you trust the folder, because errors and Run start the C-- compiler."
+    },
+    "virtualWorkspaces": { "supported": "limited", "description": "Only colors work on files that are not on this computer." }
+  },
+  "contributes": {
+    "languages": [
+      {
+        "id": "cmm",
+        "aliases": ["C--", "cmm"],
+        "extensions": [".cmm"],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [{ "language": "cmm", "scopeName": "source.cmm", "path": "./syntaxes/cmm.tmLanguage.json" }],
+    "commands": [
+      { "command": "cmm.run", "title": "Run C-- File", "category": "C--", "icon": "$(play)", "enablement": "editorLangId == cmm" }
+    ],
+    "menus": {
+      "editor/title/run": [{ "command": "cmm.run", "when": "editorLangId == cmm", "group": "navigation@1" }]
+    },
+    "configuration": {
+      "title": "C--",
+      "properties": {
+        "cmm.projectPath": {
+          "type": "string",
+          "default": "",
+          "scope": "machine",
+          "description": "The C-- project folder (the one that contains src/cli.py). When empty, it is looked up around the open file, around the open folder, and from 'cmm' on PATH."
+        },
+        "cmm.pythonPath": {
+          "type": "string",
+          "default": "",
+          "scope": "machine",
+          "description": "The Python program that runs the C-- compiler. When empty: 'python' on Windows, 'python3' elsewhere."
+        }
+      }
+    }
+  },
+  "scripts": { "test": "node --test test/lib.test.js" }
+}

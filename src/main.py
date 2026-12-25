@@ -28,7 +28,7 @@ if not cmm_file.exists():
 
 
 # read main.cmm file using context manager
-with open(cmm_file, "r") as file:
+with open(cmm_file, "r", encoding="utf-8") as file:
     source = file.read()
 
 # Pass 1: Lexical Analysis
@@ -59,7 +59,10 @@ else:
     print(dump_ast(ast))
 
     # Pass 3: Semantic Analysis (only on a tree without syntax errors)
-    semantic_errors = SemanticAnalyzer().analyze(ast)
+    analyzer = SemanticAnalyzer()
+    semantic_errors = analyzer.analyze(ast)
+    print("\n--- Symbol Table ---")
+    print(analyzer.symbol_table())
     if semantic_errors:
         print(f"\n--- Semantic Errors ({len(semantic_errors)}) ---")
         for error in semantic_errors:

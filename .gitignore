@@ -13,3 +13,5 @@
 **/.ruff_cache/
 **/assignments-and-notes/*.pdf
 **/.logs/
+**/__cmmcache__/
+*.vsix

@@ -1,0 +1,86 @@
+{
+  "name": "C--",
+  "scopeName": "source.cmm",
+  "patterns": [{ "include": "#code" }],
+  "repository": {
+    "code": {
+      "patterns": [
+        { "include": "#comments" },
+        { "include": "#strings" },
+        { "include": "#declarations" },
+        { "include": "#words" },
+        { "include": "#numbers" },
+        { "include": "#operators" }
+      ]
+    },
+    "comments": {
+      "patterns": [
+        { "name": "comment.line.number-sign.cmm", "match": "#.*$" },
+        { "name": "comment.block.cmm", "begin": "/\\*", "end": "\\*/" }
+      ]
+    },
+    "escapes": { "name": "constant.character.escape.cmm", "match": "\\\\[ntr0\\\\'\"`{}]" },
+    "strings": {
+      "patterns": [
+        { "name": "string.quoted.double.cmm", "begin": "\"", "end": "\"|$", "patterns": [{ "include": "#escapes" }, { "match": "\\\\." }] },
+        { "name": "string.quoted.single.cmm", "begin": "'", "end": "'|$", "patterns": [{ "include": "#escapes" }, { "match": "\\\\." }] },
+        {
+          "name": "string.interpolated.cmm",
+          "begin": "`",
+          "end": "`",
+          "patterns": [
+            { "include": "#escapes" },
+            { "match": "\\\\." },
+            {
+              "name": "meta.embedded.expression.cmm",
+              "begin": "\\{",
+              "end": "\\}",
+              "beginCaptures": { "0": { "name": "punctuation.section.embedded.begin.cmm" } },
+              "endCaptures": { "0": { "name": "punctuation.section.embedded.end.cmm" } },
+              "patterns": [{ "include": "#braces" }, { "include": "#code" }]
+            }
+          ]
+        }
+      ]
+    },
+    "braces": { "begin": "\\{", "end": "\\}", "patterns": [{ "include": "#braces" }, { "include": "#code" }] },
+    "declarations": {
+      "patterns": [
+        {
+          "match": "\\b(fn)\\s+([A-Za-z_]\\w*)",
+          "captures": { "1": { "name": "storage.type.function.cmm" }, "2": { "name": "entity.name.function.cmm" } }
+        },
+        {
+          "match": "\\b(class|spec)\\s+([A-Za-z_]\\w*)",
+          "captures": { "1": { "name": "storage.type.class.cmm" }, "2": { "name": "entity.name.type.cmm" } }
+        }
+      ]
+    },
+    "words": {
+      "patterns": [
+        { "name": "keyword.control.cmm", "match": "\\b(if|elif|else|for|in|while|match|case|break|continue|return|import|from|as)\\b" },
+        { "name": "storage.type.function.cmm", "match": "\\bfn\\b" },
+        { "name": "storage.modifier.cmm", "match": "\\bpub\\b" },
+        { "name": "keyword.operator.logical.cmm", "match": "\\b(and|or|not)\\b" },
+        { "name": "constant.language.cmm", "match": "\\b(true|false|True|False|none|None)\\b" },
+        { "name": "support.function.builtin.cmm", "match": "(?<!\\.)\\b(print|input|len|range|int|float|str|bool)\\b(?=\\s*\\()" },
+        { "name": "support.type.cmm", "match": "(?<!\\.)\\b(int|float|str|bool|list|dict|tuple)\\b" },
+        { "name": "entity.name.function.call.cmm", "match": "\\b[A-Za-z_]\\w*(?=\\s*\\()" },
+        { "name": "variable.other.cmm", "match": "\\b[A-Za-z_]\\w*\\b" }
+      ]
+    },
+    "numbers": {
+      "patterns": [
+        { "name": "constant.numeric.float.cmm", "match": "\\b\\d+\\.\\d+\\b" },
+        { "name": "constant.numeric.integer.cmm", "match": "\\b\\d+\\b" }
+      ]
+    },
+    "operators": {
+      "patterns": [
+        { "name": "storage.type.function.arrow.cmm", "match": "->|=>" },
+        { "name": "keyword.operator.range.cmm", "match": "\\.\\." },
+        { "name": "keyword.operator.cmm", "match": "\\*\\*|//|[-+*/%]=?|[=!<>]=|[=<>]" }
+      ]
+    }
+  }
+}

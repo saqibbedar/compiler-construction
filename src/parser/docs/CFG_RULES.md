@@ -185,7 +185,10 @@ MatchStatement          -> MATCH Expression COLON NEWLINE INDENT CaseList DEDENT
 CaseList                -> CaseClause CaseList
                          | ε
 
-CaseClause              -> CASE Pattern CaseGuardOpt CaseBody
+CaseClause              -> CASE Pattern PatternAlternatives CaseGuardOpt CaseBody
+
+PatternAlternatives     -> COMMA Pattern PatternAlternatives
+                         | ε
 
 CaseGuardOpt            -> IF Expression
                          | ε
@@ -280,7 +283,7 @@ LogicalNotExpr          -> NOT LogicalNotExpr
 # 5. Relational & Equality Comparisons (==, !=, <, <=, >, >=)
 ComparisonExpr          -> RangeExpr ComparisonTail
 
-ComparisonTail          -> ComparisonOp RangeExpr ComparisonTail
+ComparisonTail          -> ComparisonOp RangeExpr
                          | ε
 
 ComparisonOp            -> EQ
