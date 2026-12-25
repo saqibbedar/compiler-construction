@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1040" width="1920" height="1040"><title>Workflow of bin/cmm run examples/test.cmm</title><defs><marker id="a" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#444"/></marker><marker id="r" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0392b"/></marker><marker id="g" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#777"/></marker></defs><rect width="1920" height="1040" fill="#fff"/>
+<text xml:space="preserve" x="60" y="58" font-family="'DejaVu Sans',Arial,sans-serif" font-size="30" font-weight="700" fill="#111" text-anchor="start">What happens when we run a C-- program</text>
+<rect x="1010" y="38" width="22" height="22" rx="4" fill="#e8f0fe" stroke="#2f5fb3" stroke-width="2"/>
+<text xml:space="preserve" x="1041" y="55" font-family="'DejaVu Sans',Arial,sans-serif" font-size="16" font-weight="400" fill="#333" text-anchor="start">our source code</text>
+<rect x="1235" y="38" width="22" height="22" rx="4" fill="#fff4d6" stroke="#b07a00" stroke-width="2"/>
+<text xml:space="preserve" x="1266" y="55" font-family="'DejaVu Sans',Arial,sans-serif" font-size="16" font-weight="400" fill="#333" text-anchor="start">program / generated file</text>
+<rect x="1530" y="38" width="22" height="22" rx="4" fill="#1f2430" stroke="#1f2430" stroke-width="2"/>
+<text xml:space="preserve" x="1561" y="55" font-family="'DejaVu Sans',Arial,sans-serif" font-size="16" font-weight="400" fill="#333" text-anchor="start">terminal</text>
+<rect x="1680" y="38" width="22" height="22" rx="4" fill="#fde8e6" stroke="#c0392b" stroke-width="2"/>
+<text xml:space="preserve" x="1711" y="55" font-family="'DejaVu Sans',Arial,sans-serif" font-size="16" font-weight="400" fill="#333" text-anchor="start">error path</text>
+<rect x="60" y="115" width="390" height="155" rx="8" fill="#1f2430" stroke="#1f2430" stroke-width="2"/>
+<circle cx="60" cy="115" r="17" fill="#1f2430" stroke="#fff" stroke-width="2"/>
+<text xml:space="preserve" x="60" y="121" font-family="'DejaVu Sans',Arial,sans-serif" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+<text xml:space="preserve" x="82" y="157" font-family="'DejaVu Sans',Arial,sans-serif" font-size="16" font-weight="400" fill="#aab3c5" text-anchor="start">Terminal</text>
+<text xml:space="preserve" x="82" y="197" font-family="'DejaVu Sans Mono',Consolas,Menlo,monospace" font-size="19" font-weight="700" fill="#fff" text-anchor="start">$ bin/cmm run</text>
+<text xml:space="preserve" x="82" y="227" font-family="'DejaVu Sans Mono',Consolas,Menlo,monospace" font-size="19" font-weight="700" fill="#fff" text-anchor="start">    examples/test.cmm</text>
+<rect x="520" y="115" width="390" height="155" rx="8" fill="#e8f0fe" stroke="#2f5fb3" stroke-width="2"/>
+<circle cx="520" cy="115" r="17" fill="#2f5fb3" stroke="#fff" stroke-width="2"/>
+<text xml:space="preserve" x="520" y="121" font-family="'DejaVu Sans',Arial,sans-serif" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+<text xml:space="preserve" x="542" y="163" font-family="'DejaVu Sans Mono',Consolas,Menlo,monospace" font-size="21" font-weight="700" fill="#111" text-anchor="start">bin/cmm</text>
+<text xml:space="preserve" x="542" y="200" font-family="'DejaVu Sans',Arial,sans-serif" font-size="17" font-weight="400" fill="#333" text-anchor="start">Shell script. Starts Python:</text>
+<text xml:space="preserve" x="542" y="232" font-family="'DejaVu Sans Mono',Consolas,Menlo,monospace" font-size="17" font-weight="400" fill="#333" text-anchor="start">exec python3 src/cli.py</text>
+<rect x="980" y="115" width="390" height="155" rx="8" fill="#e8f0fe" stroke="#2f5fb3" stroke-width="2"/>
+<circle cx="980" cy="115" r="17" fill="#2f5fb3" stroke="#fff" stroke-width="2"/>
+<text xml:space="preserve" x="980" y="121" font-family="'DejaVu Sans',Arial,sans-serif" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">3</text>
+<text xml:space="preserve" x="1002" y="163" font-family="'DejaVu Sans Mono',Consolas,Menlo,monospace" font-size="21" font-weight="700" fill="#111" text-anchor="start">src/cli.py</text>
+<text xml:space="preserve" x="1002" y="195" font-family="'DejaVu Sans',Arial,sans-serif" font-size="17" font-weight="400" fill="#333" text-anchor="start">run_command() reads:</text>
+<rect x="1002" y="211" width="240" height="40" rx="6" fill="#fff4d6" stroke="#b07a00" stroke-width="2"/>
+<text xml:space="preserve" x="1016" y="237" font-family="'DejaVu Sans Mono',Consolas,Menlo,monospace" font-size="18" font-weight="700" fill="#111" text-anchor="start">examples/test.cmm</text>
+<rect x="1440" y="115" width="390" height="155" rx="8" fill="#e8f0fe" stroke="#2f5fb3" stroke-width="2"/>
+<circle cx="1440" cy="115" r="17" fill="#2f5fb3" stroke="#fff" stroke-width="2"/>
+<text xml:space="preserve" x="1440" y="121" font-family="'DejaVu Sans',Arial,sans-serif" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">4</text>
+<text xml:space="preserve" x="1462" y="163" font-family="'DejaVu Sans Mono',Consolas,Menlo,monospace" font-size="21" font-weight="700" fill="#111" text-anchor="start">src/toolchain.py</text>
+<text xml:space="preserve" x="1462" y="200" font-family="'DejaVu Sans',Arial,sans-serif" font-size="17" font-weight="400" fill="#333" text-anchor="start">build() looks for a ready program</text>
+<text xml:space="preserve" x="1462" y="232" font-family="'DejaVu Sans',Arial,sans-serif" font-size="17" font-weight="400" fill="#333" text-anchor="start">in examples/__cmmcache__/</text>
+<polyline points="450,193 514,193" fill="none" stroke="#444" stroke-width="2.5"  marker-end="url(#a)"/>
+<polyline points="910,193 974,193" fill="none" stroke="#444" stroke-width="2.5"  marker-end="url(#a)"/>
+<polyline points="1370,193 1434,193" fill="none" stroke="#444" stroke-width="2.5"  marker-end="url(#a)"/>
+<rect x="60" y="360" width="1230" height="300" rx="10" fill="#f6f8fc" stroke="#2f5fb3" stroke-width="2" stroke-dasharray="8 5"/>
+<text xml:space="preserve" x="85" y="396" font-family="'DejaVu Sans Mono',Consolas,Menlo,monospace" font-size="21" font-weight="700" fill="#111" text-anchor="start">src/compiler.py</text>
+<text xml:space="preserve" x="300" y="396" font-family="'DejaVu Sans',Arial,sans-serif" font-size="17" font-weight="400" fill="#333" text-anchor="start">compile_source() runs the three passes in order</text>
+<polyline points="1635,270 1635,315 675,315 675,354" fill="none" stroke="#444" stroke-width="2.5"  marker-end="url(#a)"/>
+<text xml:space="preserve" x="1150" y="306" font-family="'DejaVu Sans',Arial,sans-serif" font-size="16" font-weight="700" fill="#333" text-anchor="middle">not cached: compile it</text>
+<rect x="85" y="435" width="340" height="195" rx="8" fill="#e8f0fe" stroke="#2f5fb3" stroke-width="2"/>
+<circle cx="85" cy="435" r="17" fill="#2f5fb3" stroke="#fff" stroke-width="2"/>
+<text xml:space="preserve" x="85" y="441" font-family="'DejaVu Sans',Arial,sans-serif" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">5</text>
+<text xml:space="preserve" x="105" y="480" font-family="'DejaVu Sans Mono',Consolas,Menlo,monospace" font-size="20" font-weight="700" fill="#111" text-anchor="start">src/lexer/lexer.py</text>
+<text xml:space="preserve" x="105" y="517" font-family="'DejaVu Sans',Arial,sans-serif" font-size="18" font-weight="400" fill="#333" text-anchor="start">Text to tokens</text>
+<text xml:space="preserve" x="105" y="562" font-family="'DejaVu Sans',Arial,sans-serif" font-size="16" font-weight="400" fill="#555" text-anchor="start">uses</text>
+<text xml:space="preserve" x="153" y="562" font-family="'DejaVu Sans Mono',Consolas,Menlo,monospace" font-size="16" font-weight="400" fill="#333" text-anchor="start">src/lexer/tokens.py</text>
+<text xml:space="preserve" x="153" y="590" font-family="'DejaVu Sans Mono',Consolas,Menlo,monospace" font-size="16" font-weight="400" fill="#333" text-anchor="start">src/lexer/errors.py</text>
+<rect x="505" y="435" width="340" height="195" rx="8" fill="#e8f0fe" stroke="#2f5fb3" stroke-width="2"/>
+<circle cx="505" cy="435" r="17" fill="#2f5fb3" stroke="#fff" stroke-width="2"/>
+<text xml:space="preserve" x="505" y="441" font-family="'DejaVu Sans',Arial,sans-serif" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">6</text>
+<text xml:space="preserve" x="525" y="480" font-family="'DejaVu Sans Mono',Consolas,Menlo,monospace" font-size="20" font-weight="700" fill="#111" text-anchor="start">src/parser/parser.py</text>
+<text xml:space="preserve" x="525" y="517" font-family="'DejaVu Sans',Arial,sans-serif" font-size="18" font-weight="400" fill="#333" text-anchor="start">Tokens to syntax tree</text>
+<text xml:space="preserve" x="525" y="562" font-family="'DejaVu Sans',Arial,sans-serif" font-size="16" font-weight="400" fill="#555" text-anchor="start">uses</text>
+<text xml:space="preserve" x="573" y="562" font-family="'DejaVu Sans Mono',Consolas,Menlo,monospace" font-size="16" font-weight="400" fill="#333" text-anchor="start">src/parser/ast.py</text>
+<text xml:space="preserve" x="573" y="590" font-family="'DejaVu Sans Mono',Consolas,Menlo,monospace" font-size="16" font-weight="400" fill="#333" text-anchor="start">src/parser/errors.py</text>
+<rect x="925" y="435" width="340" height="195" rx="8" fill="#e8f0fe" stroke="#2f5fb3" stroke-width="2"/>
+<circle cx="925" cy="435" r="17" fill="#2f5fb3" stroke="#fff" stroke-width="2"/>
+<text xml:space="preserve" x="925" y="441" font-family="'DejaVu Sans',Arial,sans-serif" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">7</text>
+<text xml:space="preserve" x="945" y="480" font-family="'DejaVu Sans Mono',Consolas,Menlo,monospace" font-size="20" font-weight="700" fill="#111" text-anchor="start">src/semantic/analyzer.py</text>
+<text xml:space="preserve" x="945" y="517" font-family="'DejaVu Sans',Arial,sans-serif" font-size="18" font-weight="400" fill="#333" text-anchor="start">Checks names and types</text>
+<text xml:space="preserve" x="945" y="562" font-family="'DejaVu Sans',Arial,sans-serif" font-size="16" font-weight="400" fill="#555" text-anchor="start">uses</text>
+<text xml:space="preserve" x="993" y="562" font-family="'DejaVu Sans Mono',Consolas,Menlo,monospace" font-size="16" font-weight="400" fill="#333" text-anchor="start">src/semantic/types.py</text>
+<polyline points="425,532 499,532" fill="none" stroke="#444" stroke-width="2.5"  marker-end="url(#a)"/>
+<text xml:space="preserve" x="462" y="522" font-family="'DejaVu Sans',Arial,sans-serif" font-size="16" font-weight="700" fill="#333" text-anchor="middle">tokens</text>
+<polyline points="845,532 919,532" fill="none" stroke="#444" stroke-width="2.5"  marker-end="url(#a)"/>
+<text xml:space="preserve" x="882" y="522" font-family="'DejaVu Sans',Arial,sans-serif" font-size="16" font-weight="700" fill="#333" text-anchor="middle">AST</text>
+<polyline points="1290,430 1319,430" fill="none" stroke="#444" stroke-width="2.5"  marker-end="url(#a)"/>
+<polygon points="1325,430 1395,380 1465,430 1395,480" fill="#fff" stroke="#444" stroke-width="2.5"/>
+<text xml:space="preserve" x="1395" y="436" font-family="'DejaVu Sans',Arial,sans-serif" font-size="16" font-weight="700" fill="#333" text-anchor="middle">errors?</text>
+<polyline points="1465,430 1524,430" fill="none" stroke="#c0392b" stroke-width="2.5"  marker-end="url(#r)"/>
+<text xml:space="preserve" x="1493" y="418" font-family="'DejaVu Sans',Arial,sans-serif" font-size="16" font-weight="700" fill="#c0392b" text-anchor="middle">yes</text>
+<rect x="1530" y="375" width="305" height="110" rx="8" fill="#fde8e6" stroke="#c0392b" stroke-width="2"/>
+<text xml:space="preserve" x="1550" y="420" font-family="'DejaVu Sans Mono',Consolas,Menlo,monospace" font-size="20" font-weight="700" fill="#111" text-anchor="start">src/diagnostics.py</text>
+<text xml:space="preserve" x="1550" y="455" font-family="'DejaVu Sans',Arial,sans-serif" font-size="17" font-weight="400" fill="#333" text-anchor="start">Formats the error message</text>
+<polyline points="1682,485 1682,539" fill="none" stroke="#c0392b" stroke-width="2.5"  marker-end="url(#r)"/>
+<rect x="1445" y="545" width="390" height="130" rx="8" fill="#1f2430" stroke="#c0392b" stroke-width="3"/>
+<text xml:space="preserve" x="1459" y="575" font-family="'DejaVu Sans Mono',Consolas,Menlo,monospace" font-size="15" font-weight="400" fill="#ffb4ab" text-anchor="start">examples/test.cmm:2:1: semantic error:</text>
+<text xml:space="preserve" x="1459" y="601" font-family="'DejaVu Sans Mono',Consolas,Menlo,monospace" font-size="15" font-weight="400" fill="#ffb4ab" text-anchor="start">Cannot assign &#x27;str&#x27; to &#x27;x&#x27; of type &#x27;int&#x27;</text>
+<text xml:space="preserve" x="1459" y="627" font-family="'DejaVu Sans Mono',Consolas,Menlo,monospace" font-size="15" font-weight="400" fill="#fff" text-anchor="start">    x = &quot;Hello&quot;</text>
+<text xml:space="preserve" x="1459" y="653" font-family="'DejaVu Sans Mono',Consolas,Menlo,monospace" font-size="15" font-weight="400" fill="#fff" text-anchor="start">    ^</text>
+<polyline points="1395,480 1395,715 213,715 213,764" fill="none" stroke="#444" stroke-width="2.5"  marker-end="url(#a)"/>
+<text xml:space="preserve" x="1383" y="510" font-family="'DejaVu Sans',Arial,sans-serif" font-size="16" font-weight="700" fill="#333" text-anchor="end">no</text>
+<text xml:space="preserve" x="804" y="706" font-family="'DejaVu Sans',Arial,sans-serif" font-size="16" font-weight="700" fill="#333" text-anchor="middle">no errors: generate C++</text>
+<rect x="60" y="770" width="307" height="165" rx="8" fill="#e8f0fe" stroke="#2f5fb3" stroke-width="2"/>
+<circle cx="60" cy="770" r="17" fill="#2f5fb3" stroke="#fff" stroke-width="2"/>
+<text xml:space="preserve" x="60" y="776" font-family="'DejaVu Sans',Arial,sans-serif" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">8</text>
+<text xml:space="preserve" x="78" y="818" font-family="'DejaVu Sans Mono',Consolas,Menlo,monospace" font-size="18" font-weight="700" fill="#111" text-anchor="start">src/codegen/generator.py</text>
+<text xml:space="preserve" x="78" y="855" font-family="'DejaVu Sans',Arial,sans-serif" font-size="17" font-weight="400" fill="#333" text-anchor="start">generate() turns the</text>
+<text xml:space="preserve" x="78" y="881" font-family="'DejaVu Sans',Arial,sans-serif" font-size="17" font-weight="400" fill="#333" text-anchor="start">syntax tree into C++</text>
+<rect x="427" y="770" width="307" height="165" rx="8" fill="#fff4d6" stroke="#b07a00" stroke-width="2"/>
+<circle cx="427" cy="770" r="17" fill="#b07a00" stroke="#fff" stroke-width="2"/>
+<text xml:space="preserve" x="427" y="776" font-family="'DejaVu Sans',Arial,sans-serif" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">9</text>
+<text xml:space="preserve" x="445" y="810" font-family="'DejaVu Sans Mono',Consolas,Menlo,monospace" font-size="16" font-weight="400" fill="#555" text-anchor="start">examples/__cmmcache__/</text>
+<text xml:space="preserve" x="445" y="840" font-family="'DejaVu Sans Mono',Consolas,Menlo,monospace" font-size="20" font-weight="700" fill="#111" text-anchor="start">test-&lt;id&gt;.cpp</text>
+<text xml:space="preserve" x="445" y="877" font-family="'DejaVu Sans',Arial,sans-serif" font-size="17" font-weight="400" fill="#333" text-anchor="start">Generated C++ code,</text>
+<text xml:space="preserve" x="445" y="903" font-family="'DejaVu Sans',Arial,sans-serif" font-size="17" font-weight="400" fill="#333" text-anchor="start">saved by toolchain.py</text>
+<rect x="794" y="770" width="307" height="165" rx="8" fill="#e8f0fe" stroke="#2f5fb3" stroke-width="2"/>
+<circle cx="794" cy="770" r="17" fill="#2f5fb3" stroke="#fff" stroke-width="2"/>
+<text xml:space="preserve" x="794" y="776" font-family="'DejaVu Sans',Arial,sans-serif" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">10</text>
+<text xml:space="preserve" x="812" y="818" font-family="'DejaVu Sans Mono',Consolas,Menlo,monospace" font-size="20" font-weight="700" fill="#111" text-anchor="start">src/toolchain.py</text>
+<text xml:space="preserve" x="812" y="850" font-family="'DejaVu Sans',Arial,sans-serif" font-size="17" font-weight="400" fill="#333" text-anchor="start">Runs g++ with our runtime:</text>
+<text xml:space="preserve" x="812" y="883" font-family="'DejaVu Sans Mono',Consolas,Menlo,monospace" font-size="16" font-weight="400" fill="#333" text-anchor="start">src/codegen/runtime/</text>
+<text xml:space="preserve" x="812" y="907" font-family="'DejaVu Sans Mono',Consolas,Menlo,monospace" font-size="16" font-weight="400" fill="#333" text-anchor="start">cmm_runtime.hpp</text>
+<rect x="1161" y="770" width="307" height="165" rx="8" fill="#fff4d6" stroke="#b07a00" stroke-width="2"/>
+<circle cx="1161" cy="770" r="17" fill="#b07a00" stroke="#fff" stroke-width="2"/>
+<text xml:space="preserve" x="1161" y="776" font-family="'DejaVu Sans',Arial,sans-serif" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">11</text>
+<text xml:space="preserve" x="1179" y="810" font-family="'DejaVu Sans Mono',Consolas,Menlo,monospace" font-size="16" font-weight="400" fill="#555" text-anchor="start">examples/__cmmcache__/</text>
+<text xml:space="preserve" x="1179" y="840" font-family="'DejaVu Sans Mono',Consolas,Menlo,monospace" font-size="20" font-weight="700" fill="#111" text-anchor="start">test-&lt;id&gt;.out</text>
+<text xml:space="preserve" x="1179" y="877" font-family="'DejaVu Sans',Arial,sans-serif" font-size="17" font-weight="400" fill="#333" text-anchor="start">Native program,</text>
+<text xml:space="preserve" x="1179" y="903" font-family="'DejaVu Sans',Arial,sans-serif" font-size="17" font-weight="400" fill="#333" text-anchor="start">started by src/cli.py</text>
+<rect x="1528" y="770" width="307" height="165" rx="8" fill="#1f2430" stroke="#1f2430" stroke-width="2"/>
+<circle cx="1528" cy="770" r="17" fill="#1f2430" stroke="#fff" stroke-width="2"/>
+<text xml:space="preserve" x="1528" y="776" font-family="'DejaVu Sans',Arial,sans-serif" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">12</text>
+<text xml:space="preserve" x="1546" y="812" font-family="'DejaVu Sans',Arial,sans-serif" font-size="16" font-weight="400" fill="#aab3c5" text-anchor="start">Terminal: output</text>
+<text xml:space="preserve" x="1546" y="858" font-family="'DejaVu Sans Mono',Consolas,Menlo,monospace" font-size="22" font-weight="700" fill="#fff" text-anchor="start">Hello world</text>
+<text xml:space="preserve" x="1546" y="900" font-family="'DejaVu Sans',Arial,sans-serif" font-size="16" font-weight="400" fill="#aab3c5" text-anchor="start">(once line 2 is fixed)</text>
+<polyline points="367,852 421,852" fill="none" stroke="#444" stroke-width="2.5"  marker-end="url(#a)"/>
+<polyline points="734,852 788,852" fill="none" stroke="#444" stroke-width="2.5"  marker-end="url(#a)"/>
+<polyline points="1101,852 1155,852" fill="none" stroke="#444" stroke-width="2.5"  marker-end="url(#a)"/>
+<polyline points="1468,852 1522,852" fill="none" stroke="#444" stroke-width="2.5"  marker-end="url(#a)"/>
+<polyline points="1830,193 1878,193 1878,985 1314,985 1314,941" fill="none" stroke="#777" stroke-width="2.5" stroke-dasharray='7 5' marker-end="url(#g)"/>
+<text xml:space="preserve" x="1596" y="1010" font-family="'DejaVu Sans',Arial,sans-serif" font-size="16" font-weight="700" fill="#555" text-anchor="middle">cached: skip steps 5 to 10, run it straight away</text>
+</svg>
